@@ -5,4 +5,8 @@ export class AuthServiceService {
   getHello(): string {
     return 'Hello World!';
   }
+
+  ping(): string {
+    return 'pong from auth-service';
+  }
 }
