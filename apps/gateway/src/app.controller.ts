@@ -8,6 +8,7 @@ export class AppController {
   constructor(
     private readonly appService: AppService,
     @Inject('AUTH_SERVICE') private readonly authClient: ClientProxy,
+    @Inject('WORKSPACE_SERVICE') private readonly workspaceClient: ClientProxy,
   ) {}
 
   @Get()
@@ -18,5 +19,10 @@ export class AppController {
   @Get('ping-auth')
   async pingAuth() {
     return firstValueFrom(this.authClient.send('auth.ping', {}));
+  }
+
+  @Get('ping-workspace')
+  async pingWorkspace() {
+    return firstValueFrom(this.workspaceClient.send('workspace.ping', {}));
   }
 }

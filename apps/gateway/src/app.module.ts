@@ -14,6 +14,14 @@ import { AppService } from './app.service';
           port: Number(process.env.REDIS_PORT ?? 6379),
         },
       },
+      {
+        name: 'WORKSPACE_SERVICE',
+        transport: Transport.REDIS,
+        options: {
+          host: process.env.REDIS_HOST ?? 'localhost',
+          port: Number(process.env.REDIS_PORT ?? 6379),
+        },
+      },
     ]),
   ],
   controllers: [AppController],
