@@ -11,12 +11,20 @@ describe('WorkspaceServiceController', () => {
       providers: [WorkspaceServiceService],
     }).compile();
 
-    workspaceServiceController = app.get<WorkspaceServiceController>(WorkspaceServiceController);
+    workspaceServiceController = app.get<WorkspaceServiceController>(
+      WorkspaceServiceController,
+    );
   });
 
   describe('root', () => {
     it('should return "Hello World!"', () => {
       expect(workspaceServiceController.getHello()).toBe('Hello World!');
+    });
+
+    it('should handle workspace ping messages', () => {
+      expect(workspaceServiceController.ping()).toBe(
+        'pong from workspace-service',
+      );
     });
   });
 });
