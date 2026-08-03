@@ -3,21 +3,11 @@ import * as crypto from 'crypto';
 import { PrismaService } from './global/prisma/prisma.service';
 import { InviteStatus, OrgRole } from './generated/enums';
 import { config } from './configs';
+import { CreateOrgDto } from './dtos/workspace.create-org.dto';
+import { InviteMemberDto } from './dtos/workspace.invite-member.dto';
 
 
 
-interface CreateOrgDto {
-  name: string;
-  slug: string;
-  createdBy: string;
-}
-
-interface InviteMemberDto {
-  organizationId: string;
-  email: string;
-  role?: OrgRole;
-  invitedBy: string;
-}
 
 @Injectable()
 export class WorkspaceServiceService {
