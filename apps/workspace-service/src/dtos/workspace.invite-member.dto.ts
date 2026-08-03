@@ -1,5 +1,5 @@
 import { OrgRole } from "../generated/enums";
-import { IsNotEmpty, IsString } from "class-validator";
+import { IsNotEmpty, IsString, IsOptional } from "class-validator";
 
 
 export class InviteMemberDto {
@@ -10,8 +10,8 @@ export class InviteMemberDto {
     @IsNotEmpty()
     email: string;
     @IsString()
-    @IsNotEmpty()
-    role: OrgRole;
+    @IsOptional()
+    role?: OrgRole;
     @IsString()
     @IsNotEmpty()
     invitedBy: string;
