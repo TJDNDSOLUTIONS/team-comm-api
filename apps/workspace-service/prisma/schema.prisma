@@ -4,10 +4,67 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "apps/workspace-service/prisma"
+    provider = "prisma-client"
+    output   = "../src/generated"
 }
 
 datasource db {
-  provider = "postgresql"
+    provider = "postgresql"
+}
+
+enum OrgRole {
+    OWNER
+    ADMIN
+    MEMBER
+    GUEST
+}
+
+model Organization {
+    id        String   @id @default(uuid())
+    name      String
+    slug      String   @unique
+    createdBy String // userId from auth-service, no FK — different database
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    members Membership[]
+    invites Invite[]
+
+    @@index([createdBy])
+}
+
+model Membership {
+    id             String       @id @default(uuid())
+    organizationId String
+    organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+    userId         String // from auth-service
+    role           OrgRole      @default(MEMBER)
+    joinedAt       DateTime     @default(now())
+
+    @@unique([organizationId, userId])
+    @@index([userId])
+}
+
+enum InviteStatus {
+    PENDING
+    ACCEPTED
+    EXPIRED
+    REVOKED
+}
+
+model Invite {
+    id             String       @id @default(uuid())
+    organizationId String
+    organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+    email          String // invite by email, not userId — invitee may not have an account yet
+    role           OrgRole      @default(MEMBER)
+    token          String       @unique
+    status         InviteStatus @default(PENDING)
+    invitedBy      String // userId of the inviter
+    createdAt      DateTime     @default(now())
+    expiresAt      DateTime
+
+    @@index([organizationId])
+    @@index([email])
+    @@index([expiresAt])
 }
