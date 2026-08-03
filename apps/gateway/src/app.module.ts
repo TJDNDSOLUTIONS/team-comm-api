@@ -3,6 +3,8 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthGuard } from './guards/auth.guard';
+import { AuthController } from './controllers/auth.controller';
+import { WorkspaceController } from './controllers/workspace.controller';
 
 function getRedisOptions() {
   const redisUrl = process.env.REDIS_URL;
@@ -48,7 +50,7 @@ function getRedisOptions() {
       },
     ]),
   ],
-  controllers: [AppController],
+  controllers: [AuthController, WorkspaceController],
   providers: [AppService, AuthGuard],
 })
 export class AppModule { }
