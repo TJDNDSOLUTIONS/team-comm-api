@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Channel {
+  id             String   @id @default(uuid())
+  organizationId String // from workspace-service, no FK — different database
+  name           String
+  isPrivate      Boolean  @default(false)
+  createdBy      String // userId from auth-service
+  createdAt      DateTime @default(now())
+
+  messages Message[]
+
+  @@index([organizationId])
+}
+
+model Message {
+  id        String    @id @default(uuid())
+  channelId String
+  channel   Channel   @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  authorId  String // userId from auth-service
+  content   String
+  parentId  String? // thread replies — null for top-level messages
+  editedAt  DateTime?
+  createdAt DateTime  @default(now())
+
+  reactions Reaction[]
+
+  @@index([channelId, createdAt])
+  @@index([parentId])
+}
+
+model Reaction {
+  id        String   @id @default(uuid())
+  messageId String
+  message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  userId    String
+  emoji     String
+  createdAt DateTime @default(now())
+
+  @@unique([messageId, userId, emoji])
+}
