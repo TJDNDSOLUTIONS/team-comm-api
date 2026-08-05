@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
 import { ClientsModule, Transport } from '@nestjs/microservices';
-import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthGuard } from './guards/auth.guard';
 import { AuthController } from './controllers/auth.controller';
@@ -48,9 +47,18 @@ function getRedisOptions() {
           retryDelay: 3000,
         },
       },
+      {
+        name: 'MESSAGE_SERVICE',
+        transport: Transport.REDIS,
+        options: {
+          ...getRedisOptions(),
+          retryAttempts: 10,
+          retryDelay: 3000,
+        },
+      },
     ]),
   ],
   controllers: [AuthController, WorkspaceController],
   providers: [AppService, AuthGuard],
 })
-export class AppModule { }
+export class AppModule {}
