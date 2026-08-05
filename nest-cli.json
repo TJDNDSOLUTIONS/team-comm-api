@@ -28,6 +28,15 @@
         "tsConfigPath": "apps/gateway/tsconfig.app.json"
       }
     },
+    "messaging-service": {
+      "type": "application",
+      "root": "apps/messaging-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/messaging-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/messaging-service/tsconfig.app.json"
+      }
+    },
     "workspace-service": {
       "type": "application",
       "root": "apps/workspace-service",
