@@ -1,11 +1,12 @@
 import { Module } from '@nestjs/common';
 import { MessagingServiceController } from './messaging-service.controller';
-import { MessagingServiceService } from './messaging-service.service';
+
 import { PrismaModule } from './global/prisma/prisma.module';
+import { MessagingService } from './messaging-service.service';
 
 @Module({
   imports: [PrismaModule],
   controllers: [MessagingServiceController],
-  providers: [MessagingServiceService],
+  providers: [MessagingService],
 })
 export class MessagingServiceModule {}
